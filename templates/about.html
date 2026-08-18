@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About & Model Results — CropGuide</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="/">
+    <span class="logo-icon">🌿</span>
+    <div>
+      <div class="nav-brand-text">CropGuide</div>
+      <div class="nav-brand-sub">Crop Management System</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="/">Get Recommendation</a>
+    <a href="/about" class="active">About & Results</a>
+  </div>
+</nav>
+
+<div class="hero" style="padding:36px 24px 32px;">
+  <span class="hero-icon" style="font-size:40px;">📊</span>
+  <h1 style="font-size:clamp(20px,3vw,28px);">Model Performance & System Information</h1>
+  <p style="margin-bottom:0;">Algorithmic evaluation results and system architecture overview.</p>
+</div>
+
+<div class="container">
+
+  <!-- Algorithm Comparison -->
+  <div class="section-title" style="margin-bottom:6px;">🤖 Algorithm Comparison</div>
+  <p class="section-sub">Four machine learning classifiers were trained and evaluated on the crop recommendation dataset. Random Forest was selected as the production model.</p>
+
+  <div class="metrics-grid">
+    {% for algo, scores in model_results.items() %}
+    <div class="metric-card {% if algo == 'Random Forest' %}winner{% endif %}">
+      <div class="metric-algo">{{ algo }}</div>
+      <div class="metric-acc {% if algo == 'Random Forest' %}best{% endif %}">{{ scores.accuracy }}%</div>
+      <div class="metric-cv">CV Accuracy: {{ scores.cv }}%</div>
+      {% if algo == 'Random Forest' %}
+      <div class="winner-badge">✓ Selected Model</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Feature Importance -->
+  <div class="section-title" style="margin-bottom:6px;">📈 Feature Importance</div>
+  <p class="section-sub">Relative contribution of each input parameter to the Random Forest model's crop classification decisions.</p>
+
+  <div class="card">
+    <div class="card-body">
+      {% set sorted_fi = feature_importance.items() | sort(attribute='1', reverse=True) %}
+      {% for feat, score in sorted_fi %}
+      <div class="fi-bar-row">
+        <div class="fi-label">{{ feat }}</div>
+        <div class="fi-bar-wrap">
+          <div class="fi-bar" style="width: {{ (score * 100) | round(0) }}%"></div>
+        </div>
+        <div class="fi-pct">{{ (score * 100) | round(1) }}%</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+
+  <div class="divider"></div>
+
+  <!-- Data Sources -->
+  <div class="section-title" style="margin-bottom:6px;">📚 Data Sources & Provenance</div>
+  <p class="section-sub">The system is built on three integrated data sources, documented for full academic transparency.</p>
+
+  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
+
+    <div style="border:1px solid var(--grey-200);border-radius:var(--radius);overflow:hidden;">
+      <div style="background:var(--green-dark);padding:14px 18px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:20px;">📊</span>
+        <div>
+          <div style="color:white;font-weight:700;font-size:14px;">1. Kaggle Crop Recommendation Dataset</div>
+          <div style="color:rgba(255,255,255,0.7);font-size:12px;">Ingle, A. (2021) — Primary ML Training Corpus</div>
+        </div>
+        <span style="margin-left:auto;background:rgba(255,255,255,0.15);color:white;padding:3px 12px;border-radius:100px;font-size:12px;font-weight:600;">2,200 records</span>
+      </div>
+      <div style="padding:14px 18px;font-size:13px;color:var(--grey-600);line-height:1.6;">
+        The foundational training dataset containing 2,200 records across 22 crop classes with 7 agronomic features (N, P, K, temperature, humidity, pH, rainfall).
+        Used as the primary corpus for training and comparative evaluation of all four machine learning classifiers.
+        <div style="margin-top:8px;"><strong>Reference:</strong> Ingle, A. (2021). Crop Recommendation Dataset. Kaggle.
+        <span style="color:var(--green);">https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset</span></div>
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--green-light);border-radius:var(--radius);overflow:hidden;">
+      <div style="background:var(--green);padding:14px 18px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:20px;">🌍</span>
+        <div>
+          <div style="color:white;font-weight:700;font-size:14px;">2. FAO Crop Production Guidelines (2019–2023)</div>
+          <div style="color:rgba(255,255,255,0.7);font-size:12px;">Food and Agriculture Organization of the United Nations — Augmentation & Knowledge Base</div>
+        </div>
+        <span style="margin-left:auto;background:rgba(255,255,255,0.15);color:white;padding:3px 12px;border-radius:100px;font-size:12px;font-weight:600;">1,100 records + knowledge base</span>
+      </div>
+      <div style="padding:14px 18px;font-size:13px;color:var(--grey-600);line-height:1.6;">
+        FAO-published optimal growing condition ranges for all 22 supported crops were encoded from multiple FAO technical publications
+        to generate <strong>1,100 additional validated training records</strong> (50 per crop) anchored to international agronomic standards.
+        FAO guidelines also form the validation foundation for the management guidance knowledge base — covering irrigation water requirements
+        (FAO Irrigation Paper 24), fertiliser application rates (FAO Fertilizer Bulletin), pest thresholds (FAO IPM Guidelines), and planting parameters.
+        <div style="margin-top:8px;font-size:12px;">
+          <strong>Key FAO publications:</strong> Rice Production Manual (2023) · Maize Guidelines (2022) · Banana Manual (2022) ·
+          Coffee World Markets (2023) · Grape Guidelines (2022) · Citrus Guidelines (2022) · Tropical Fruits Compendium (2022) ·
+          Grain Legumes Guide (2021) · Cotton Guidelines (2022) · Irrigation Paper 24 (2023) · Fertilizer Bulletin (2019)
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--grey-200);border-radius:var(--radius);overflow:hidden;">
+      <div style="background:var(--grey-800);padding:14px 18px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:20px;">🔬</span>
+        <div>
+          <div style="color:white;font-weight:700;font-size:14px;">3. UCI Machine Learning Repository</div>
+          <div style="color:rgba(255,255,255,0.7);font-size:12px;">Dua & Graff (2019) — Validation Reference</div>
+        </div>
+        <span style="margin-left:auto;background:rgba(255,255,255,0.15);color:white;padding:3px 12px;border-radius:100px;font-size:12px;font-weight:600;">Validation reference</span>
+      </div>
+      <div style="padding:14px 18px;font-size:13px;color:var(--grey-600);line-height:1.6;">
+        Two UCI datasets were used as independent validation references to cross-check parameter ranges:
+        <ul style="margin-top:8px;margin-left:16px;line-height:1.8;">
+          <li><strong>Rice Leaf Diseases Dataset (UCI #545):</strong> Used to validate humidity and temperature thresholds
+          for the rice pest risk section of the management guidance module.</li>
+          <li><strong>Soil Nutrient Dataset (UCI #616):</strong> Used to cross-validate NPK parameter ranges against
+          independently collected field measurements across multiple agricultural regions.</li>
+        </ul>
+        <div style="margin-top:8px;">These datasets use different feature schemas and were used as validation references — not merged directly into the training dataset.</div>
+        <div style="margin-top:8px;"><strong>Reference:</strong> Dua, D. & Graff, C. (2019). UCI Machine Learning Repository.
+        University of California, Irvine. <span style="color:var(--green);">http://archive.ics.uci.edu/ml</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="background:var(--green-pale);border:1px solid var(--green-light);border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:8px;">
+    <p style="font-size:13px;color:var(--green-dark);line-height:1.6;">
+      <strong>📄 Full Data Provenance Report:</strong> A complete data provenance document (DATA_PROVENANCE.txt) is included
+      in the <code>data/</code> folder of this project, listing every FAO publication used per crop, UCI validation references,
+      and per-crop record counts across all data sources.
+    </p>
+  </div>
+
+  <!-- System Overview -->
+  <div class="section-title" style="margin-bottom:6px;">⚙️ How The System Works</div>
+  <p class="section-sub">A five-stage pipeline transforms your inputs into personalised crop recommendations and management guidance.</p>
+
+  <div class="card">
+    <div class="card-body">
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--grey-100);border-radius:var(--radius-sm);">
+          <div style="width:32px;height:32px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;flex-shrink:0;">1</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Parameter Input</div>
+            <div style="font-size:13px;color:var(--grey-600);">User enters 7 agronomic parameters: N, P, K, Temperature, Humidity, Soil pH, and Rainfall through the web form.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--grey-100);border-radius:var(--radius-sm);">
+          <div style="width:32px;height:32px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;flex-shrink:0;">2</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Preprocessing</div>
+            <div style="font-size:13px;color:var(--grey-600);">Inputs are validated and standardised using the same StandardScaler fitted during model training, producing a normalised feature vector.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--grey-100);border-radius:var(--radius-sm);">
+          <div style="width:32px;height:32px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;flex-shrink:0;">3</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Random Forest Classification</div>
+            <div style="font-size:13px;color:var(--grey-600);">The trained Random Forest model (200 trees) classifies the input across 22 crop classes and returns the top 3 crops ranked by predicted probability.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--green-pale);border-radius:var(--radius-sm);border:1px solid var(--green-light);">
+          <div style="width:32px;height:32px;background:var(--green-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;flex-shrink:0;">4</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;color:var(--green-dark);">Management Guidance ★ Primary Contribution</div>
+            <div style="font-size:13px;color:var(--grey-600);">The agronomic knowledge base is queried for the recommended crop. Input values are compared against crop-specific thresholds to generate personalised irrigation, fertiliser, pest risk, and planting timing guidance.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--grey-100);border-radius:var(--radius-sm);">
+          <div style="width:32px;height:32px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;flex-shrink:0;">5</div>
+          <div>
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Output & Explanation</div>
+            <div style="font-size:13px;color:var(--grey-600);">Results are presented as ranked crop cards with confidence scores, natural-language explanations derived from feature importance scores, and the full management guidance report.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Dataset & Crops -->
+  <div class="section-title" style="margin-bottom:6px;">🌱 Supported Crops (22)</div>
+  <p class="section-sub">The system can recommend and provide management guidance for the following crops.</p>
+
+  <div class="card">
+    <div class="card-body">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        {% set crops = ['Rice 🌾','Maize 🌽','Chickpea 🫘','Kidney Beans 🫘','Pigeon Peas 🫘',
+                        'Moth Beans 🫘','Mung Bean 🫘','Black Gram 🫘','Lentil 🫘',
+                        'Pomegranate 🍎','Banana 🍌','Mango 🥭','Grapes 🍇',
+                        'Watermelon 🍉','Muskmelon 🍈','Apple 🍎','Orange 🍊',
+                        'Papaya 🥭','Coconut 🥥','Cotton 🌿','Jute 🌿','Coffee ☕'] %}
+        {% for crop in crops %}
+        <span class="pest-tag" style="font-size:13px;padding:6px 14px;">{{ crop }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div style="text-align:center;padding:20px;">
+    <a href="/" class="btn btn-primary" style="width:auto;display:inline-flex;">
+      🌾 Get a Crop Recommendation
+    </a>
+  </div>
+
+</div>
+
+<footer>
+  <strong>CropGuide</strong> — Climate-Based Crop Management Recommendation System &nbsp;|&nbsp;
+  Final Year Project · Department of Computer Science · 2025
+</footer>
+
+</body>
+</html>

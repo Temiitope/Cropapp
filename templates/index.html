@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CropGuide — Climate-Based Crop Management</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="/">
+    <span class="logo-icon">🌿</span>
+    <div>
+      <div class="nav-brand-text">CropGuide</div>
+      <div class="nav-brand-sub">Crop Management System</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="/" class="active">Get Recommendation</a>
+    <a href="/about">About & Results</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-icon">🌾</span>
+  <h1>Climate-Based Crop Management<br>Recommendation System</h1>
+  <p>Enter your climate and soil conditions below to receive personalised crop recommendations and full management guidance.</p>
+  <div class="hero-chips">
+    <span class="chip">✓ 22 Crop Types</span>
+    <span class="chip">✓ Instant Results</span>
+    <span class="chip">✓ Full Management Guidance</span>
+    <span class="chip">✓ AI-Powered</span>
+  </div>
+</div>
+
+<div class="container">
+
+  {% if errors %}
+  <div class="alert-error">
+    <span style="font-size:20px">⚠️</span>
+    <ul>
+      {% for error in errors %}
+      <li>{{ error }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <form action="/predict" method="POST" id="cropForm">
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <div class="section-icon">🌡️</div>
+        <div>
+          <h2>Climate Conditions</h2>
+          <p style="font-size:13px;color:var(--grey-400);margin-top:2px">Current weather and rainfall at your location</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>🌡️ Temperature <span class="label-hint">(°C)</span></label>
+            <input type="number" name="temperature" step="0.1" min="0" max="50"
+                   placeholder="e.g. 25.5"
+                   value="{{ form_values.temperature if form_values else '' }}"
+                   required>
+            <span class="form-range-hint">Range: 0 – 50°C</span>
+          </div>
+
+          <div class="form-group">
+            <label>💧 Humidity <span class="label-hint">(%)</span></label>
+            <input type="number" name="humidity" step="0.1" min="0" max="100"
+                   placeholder="e.g. 72.0"
+                   value="{{ form_values.humidity if form_values else '' }}"
+                   required>
+            <span class="form-range-hint">Range: 0 – 100%</span>
+          </div>
+
+          <div class="form-group">
+            <label>🌧️ Rainfall <span class="label-hint">(mm/season)</span></label>
+            <input type="number" name="rainfall" step="0.1" min="0" max="400"
+                   placeholder="e.g. 120.0"
+                   value="{{ form_values.rainfall if form_values else '' }}"
+                   required>
+            <span class="form-range-hint">Range: 0 – 400mm</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="section-icon">🪨</div>
+        <div>
+          <h2>Soil Properties</h2>
+          <p style="font-size:13px;color:var(--grey-400);margin-top:2px">Nutrient levels and acidity of your soil</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>🟢 Nitrogen (N) <span class="label-hint">(mg/kg)</span></label>
+            <input type="number" name="N" step="0.1" min="0" max="140"
+                   placeholder="e.g. 50"
+                   value="{{ form_values.N if form_values else '' }}"
+                   required>
+            <span class="form-range-hint">Range: 0 – 140 mg/kg</span>
+          </div>
+
+          <div class="form-group">
+            <label>🟠 Phosphorus (P) <span class="label-hint">(mg/kg)</span></label>
+            <input type="number" name="P" step="0.1" min="0" max="145"
+                   placeholder="e.g. 45"
+                   value="{{ form_values.P if form_values else '' }}"
+                   required>
+            <span class="form-range-hint">Range: 0 – 145 mg/kg</span>
+          </div>
+
+          <div class="form-group">
+            <label>🟣 Potassium (K) <span class="label-hint">(mg/kg)</span></label>
+            <input type="number" name="K" step="0.1" min="0" max="210"
+                   placeholder="e.g. 45"
+                   value="{{ form_values.K if form_values else '' }}"
+                   required>
+            <span class="form-range-hint">Range: 0 – 210 mg/kg</span>
+          </div>
+
+          <div class="form-group">
+            <label>⚗️ Soil pH</label>
+            <input type="number" name="ph" step="0.1" min="0" max="14"
+                   placeholder="e.g. 6.5"
+                   value="{{ form_values.ph if form_values else '' }}"
+                   required>
+            <span class="form-range-hint">Range: 0 – 14 (7 = neutral)</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+      <span>🔍</span> Get My Crop Recommendations
+    </button>
+
+  </form>
+
+  <div style="margin-top:20px; padding:16px 20px; background:var(--green-pale);
+              border-radius:var(--radius-sm); border:1px solid var(--green-light);">
+    <p style="font-size:13px; color:var(--green-dark); line-height:1.6;">
+      <strong>💡 How to use this system:</strong> Enter the climate and soil values for your farm or growing area.
+      If you don't have exact soil test results, use typical values for your region.
+      The system will recommend the most suitable crops and provide full guidance on
+      irrigation, fertiliser, pest risks, and planting timing.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <strong>CropGuide</strong> — Climate-Based Crop Management Recommendation System &nbsp;|&nbsp;
+  Final Year Project · Department of Computer Science · 2025
+</footer>
+
+</body>
+</html>

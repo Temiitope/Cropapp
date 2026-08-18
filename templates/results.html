@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results — CropGuide</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="/">
+    <span class="logo-icon">🌿</span>
+    <div>
+      <div class="nav-brand-text">CropGuide</div>
+      <div class="nav-brand-sub">Crop Management System</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="/">Get Recommendation</a>
+    <a href="/about">About & Results</a>
+  </div>
+</nav>
+
+<div class="hero" style="padding: 36px 24px 32px;">
+  <span class="hero-icon" style="font-size:40px;">✅</span>
+  <h1 style="font-size:clamp(20px,3vw,28px);">Your Crop Recommendations Are Ready</h1>
+  <p style="margin-bottom:0;">Based on your climate and soil inputs, here are the best crops for your conditions.</p>
+</div>
+
+<div class="container-wide">
+
+  <!-- Input Summary -->
+  <div class="input-summary">
+    <span class="input-tag">🌡️ Temp: <strong>{{ inputs.temperature }}°C</strong></span>
+    <span class="input-tag">💧 Humidity: <strong>{{ inputs.humidity }}%</strong></span>
+    <span class="input-tag">🌧️ Rainfall: <strong>{{ inputs.rainfall }}mm</strong></span>
+    <span class="input-tag">🟢 N: <strong>{{ inputs.N }}</strong></span>
+    <span class="input-tag">🟠 P: <strong>{{ inputs.P }}</strong></span>
+    <span class="input-tag">🟣 K: <strong>{{ inputs.K }}</strong></span>
+    <span class="input-tag">⚗️ pH: <strong>{{ inputs.ph }}</strong></span>
+    <a href="/" style="margin-left:auto;" class="btn btn-outline" style="padding:5px 14px;font-size:13px;">
+      ← Try Different Values
+    </a>
+  </div>
+
+  <!-- Crop Recommendations -->
+  <div class="section-title">🏆 Recommended Crops</div>
+  <p class="section-sub">Ranked by suitability score based on your input conditions. Click any card to view its management guidance below.</p>
+
+  <div class="rec-grid">
+    {% for rec in recommendations %}
+    <div class="rec-card {% if rec.rank == 1 %}top{% endif %}"
+         onclick="showGuidance('{{ rec.crop_key }}', {{ rec.rank }})"
+         id="rec-card-{{ rec.rank }}">
+      <div class="rec-rank">{% if rec.rank == 1 %}⭐ Best Match{% elif rec.rank == 2 %}2nd{% else %}3rd{% endif %}</div>
+      <span class="rec-emoji">{{ rec.emoji }}</span>
+      <div class="rec-name">{{ rec.crop }}</div>
+      <div class="rec-desc">{{ rec.description }}</div>
+      <div class="confidence-bar-wrap">
+        <div class="confidence-bar" style="width: {{ rec.confidence }}%"></div>
+      </div>
+      <div class="confidence-label">
+        <span>Suitability Score</span>
+        <strong>{{ rec.confidence }}%</strong>
+      </div>
+      <div class="rec-explanation">{{ rec.explanation }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Management Guidance -->
+  <div class="section-title" id="guidance-section">
+    📋 Management Guidance
+    <span id="guidance-crop-label" style="font-size:16px;font-weight:500;color:var(--green);">
+      — {{ top_crop }}
+    </span>
+  </div>
+  <p class="section-sub" id="guidance-sub">
+    Full management recommendations for <strong>{{ top_crop }}</strong> under your current conditions.
+    Click a different crop card above to view its guidance.
+  </p>
+
+  {% if guidance %}
+  <div class="guidance-grid" id="guidance-grid">
+
+    <!-- Irrigation -->
+    <div class="guidance-card guidance-irrigation">
+      <div class="guidance-card-header">
+        💧 Irrigation
+        <span class="risk-badge {% if guidance.irrigation.level == 'low' %}risk-high{% elif guidance.irrigation.level == 'high' %}risk-moderate{% else %}risk-low{% endif %}">
+          {% if guidance.irrigation.level == 'low' %}Supplement Needed
+          {% elif guidance.irrigation.level == 'high' %}Excess — Drain
+          {% else %}Adequate ✓{% endif %}
+        </span>
+      </div>
+      <div class="guidance-card-body" id="irrigation-body">
+        {{ guidance.irrigation.text }}
+      </div>
+    </div>
+
+    <!-- Fertiliser -->
+    <div class="guidance-card guidance-fertiliser">
+      <div class="guidance-card-header">
+        🌱 Fertiliser & Soil
+      </div>
+      <div class="guidance-card-body" id="fertiliser-body">
+        <p>{{ guidance.fertiliser.advice }}</p>
+        {% if guidance.fertiliser.deficiencies %}
+          {% for d in guidance.fertiliser.deficiencies %}
+          <div class="deficiency-item">⚠️ {{ d }}</div>
+          {% endfor %}
+        {% endif %}
+        {% if guidance.fertiliser.excesses %}
+          {% for e in guidance.fertiliser.excesses %}
+          <div class="excess-item">✓ {{ e }}</div>
+          {% endfor %}
+        {% endif %}
+        {% if guidance.fertiliser.ph_advice %}
+          <div class="deficiency-item" style="margin-top:8px;">⚗️ {{ guidance.fertiliser.ph_advice }}</div>
+        {% endif %}
+        {% if not guidance.fertiliser.deficiencies and not guidance.fertiliser.excesses and not guidance.fertiliser.ph_advice %}
+          <div class="excess-item">✓ Soil nutrient levels are adequate for this crop. Apply maintenance fertiliser as scheduled.</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Pest & Disease -->
+    <div class="guidance-card guidance-pests">
+      <div class="guidance-card-header">
+        🐛 Pest & Disease Risk
+        <span class="risk-badge risk-{{ guidance.pests.level }}">
+          {{ guidance.pests.level | capitalize }} Risk
+        </span>
+      </div>
+      <div class="guidance-card-body" id="pests-body">
+        <p style="margin-bottom:10px;">{{ guidance.pests.text }}</p>
+        <p style="font-size:12px;font-weight:600;color:var(--grey-800);margin-bottom:6px;">
+          Common threats to watch for:
+        </p>
+        <div class="pest-list">
+          {% for pest in guidance.pests.common %}
+          <span class="pest-tag">{{ pest }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Planting Timing -->
+    <div class="guidance-card guidance-planting">
+      <div class="guidance-card-header">
+        📅 Planting Timing
+        <span class="risk-badge
+          {% if guidance.planting.status == 'optimal' %}risk-low
+          {% elif guidance.planting.status == 'marginal' or guidance.planting.status == 'hot' %}risk-moderate
+          {% else %}risk-high{% endif %}">
+          {% if guidance.planting.status == 'optimal' %}Plant Now ✓
+          {% elif guidance.planting.status == 'marginal' %}Marginal
+          {% elif guidance.planting.status == 'hot' %}Too Hot
+          {% else %}Too Cold{% endif %}
+        </span>
+      </div>
+      <div class="guidance-card-body" id="planting-body">
+        {{ guidance.planting.text }}
+      </div>
+    </div>
+
+  </div>
+  {% else %}
+  <div style="padding:24px;background:var(--grey-100);border-radius:var(--radius-sm);color:var(--grey-600);">
+    Management guidance not available for this crop. Please try a different input combination.
+  </div>
+  {% endif %}
+
+  <div class="divider"></div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <a href="/" class="btn btn-primary" style="width:auto;flex:1;min-width:200px;">
+      🔄 Get Another Recommendation
+    </a>
+    <button onclick="window.print()" class="btn btn-secondary" style="flex:1;min-width:160px;">
+      🖨️ Print / Save Report
+    </button>
+  </div>
+
+</div>
+
+<footer>
+  <strong>CropGuide</strong> — Climate-Based Crop Management Recommendation System &nbsp;|&nbsp;
+  Final Year Project · Department of Computer Science · 2025
+</footer>
+
+<script>
+// Store guidance data for all recommendations
+const allGuidance = {{ guidance | tojson if guidance else '{}' }};
+const recommendations = {{ recommendations | tojson }};
+
+function showGuidance(cropKey, rank) {
+  // Highlight selected card
+  document.querySelectorAll('.rec-card').forEach(c => c.classList.remove('top'));
+  document.getElementById('rec-card-' + rank).classList.add('top');
+
+  // Update guidance section label
+  const cropName = recommendations.find(r => r.rank === rank)?.crop || cropKey;
+  document.getElementById('guidance-crop-label').textContent = '— ' + cropName;
+  document.getElementById('guidance-sub').innerHTML =
+    'Full management recommendations for <strong>' + cropName + '</strong> under your current conditions.';
+
+  // Scroll to guidance
+  document.getElementById('guidance-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // If same as top rec, guidance already shown
+  if (rank === 1) return;
+
+  // Fetch guidance for selected crop via AJAX
+  fetch('/guidance/' + cropKey + '?' + new URLSearchParams({
+    N: '{{ inputs.N }}', P: '{{ inputs.P }}', K: '{{ inputs.K }}',
+    temperature: '{{ inputs.temperature }}', humidity: '{{ inputs.humidity }}',
+    ph: '{{ inputs.ph }}', rainfall: '{{ inputs.rainfall }}'
+  }))
+  .then(r => r.json())
+  .then(data => {
+    if (data.error) return;
+    updateGuidanceDisplay(data);
+  })
+  .catch(() => {});
+}
+
+function updateGuidanceDisplay(g) {
+  // Irrigation
+  if (g.irrigation) {
+    document.getElementById('irrigation-body').textContent = g.irrigation.text;
+  }
+  // Fertiliser
+  if (g.fertiliser) {
+    let html = '<p>' + g.fertiliser.advice + '</p>';
+    (g.fertiliser.deficiencies || []).forEach(d => {
+      html += '<div class="deficiency-item">⚠️ ' + d + '</div>';
+    });
+    (g.fertiliser.excesses || []).forEach(e => {
+      html += '<div class="excess-item">✓ ' + e + '</div>';
+    });
+    if (g.fertiliser.ph_advice) {
+      html += '<div class="deficiency-item" style="margin-top:8px;">⚗️ ' + g.fertiliser.ph_advice + '</div>';
+    }
+    if (!g.fertiliser.deficiencies?.length && !g.fertiliser.excesses?.length && !g.fertiliser.ph_advice) {
+      html += '<div class="excess-item">✓ Soil nutrient levels are adequate. Apply maintenance fertiliser as scheduled.</div>';
+    }
+    document.getElementById('fertiliser-body').innerHTML = html;
+  }
+  // Pests
+  if (g.pests) {
+    let html = '<p style="margin-bottom:10px;">' + g.pests.text + '</p>';
+    html += '<p style="font-size:12px;font-weight:600;color:var(--grey-800);margin-bottom:6px;">Common threats to watch for:</p>';
+    html += '<div class="pest-list">';
+    (g.pests.common || []).forEach(p => { html += '<span class="pest-tag">' + p + '</span>'; });
+    html += '</div>';
+    document.getElementById('pests-body').innerHTML = html;
+  }
+  // Planting
+  if (g.planting) {
+    document.getElementById('planting-body').textContent = g.planting.text;
+  }
+}
+</script>
+
+</body>
+</html>

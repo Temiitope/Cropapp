@@ -1,0 +1,904 @@
+{
+  "rice": {
+    "emoji": "\ud83c\udf3e",
+    "description": "A staple grain crop that thrives in warm, humid conditions with abundant water supply.",
+    "irrigation": {
+      "low": "Rainfall is below rice's minimum water requirement of 150mm. Supplemental irrigation is essential \u2014 flood or furrow irrigate to maintain 5\u201310cm standing water during vegetative and reproductive stages.",
+      "adequate": "Rainfall is within rice's optimal range. Maintain consistent soil moisture; intermittent irrigation may be needed during dry spells between rains.",
+      "high": "Rainfall exceeds typical requirements. Ensure adequate field drainage to prevent waterlogging and root rot. Monitor for flooding risk."
+    },
+    "irrigation_min": 150,
+    "irrigation_max": 300,
+    "fertiliser": {
+      "N_req": 80,
+      "P_req": 40,
+      "K_req": 40,
+      "advice": "Apply nitrogen in split doses: 40% at basal, 30% at tillering, 30% at panicle initiation. Phosphorus and potassium best applied as basal dressing before transplanting.",
+      "pH_min": 5.5,
+      "pH_max": 7.0,
+      "pH_advice": "Optimal pH is 5.5\u20137.0. If pH is below 5.5, apply lime. If above 7.0, apply sulphur or acidifying fertiliser to improve nutrient availability."
+    },
+    "pests": {
+      "common": [
+        "Brown planthopper",
+        "Stem borer",
+        "Leaf folder",
+        "Rice blast (fungal)",
+        "Bacterial leaf blight"
+      ],
+      "high_risk_temp": 28,
+      "high_risk_humidity": 80,
+      "low_risk": "Pest pressure is low under current conditions. Standard monitoring is sufficient \u2014 inspect fields weekly.",
+      "moderate_risk": "Moderate pest and disease risk. Increase field inspections to twice weekly. Watch for early signs of stem borer and leaf folder.",
+      "high_risk": "High risk of rice blast and brown planthopper under these warm, humid conditions. Apply recommended fungicide preventatively and monitor for hopper populations. Act early."
+    },
+    "planting": {
+      "temp_min": 20,
+      "temp_opt_min": 22,
+      "temp_opt_max": 27,
+      "rain_min": 100,
+      "advice": "Plant at the onset of the rainy season when temperature is consistently above 20\u00b0C. Transplant 25\u201330 day old seedlings into puddled fields. Spacing: 20\u00d715cm."
+    }
+  },
+  "maize": {
+    "emoji": "\ud83c\udf3d",
+    "description": "A versatile grain crop suited to warm climates with moderate rainfall and well-drained soils.",
+    "irrigation": {
+      "low": "Rainfall is below maize's minimum of 50mm per season. Irrigate at critical stages: germination, knee-high, tasselling, and grain fill. Deficit irrigation at other stages is tolerable.",
+      "adequate": "Rainfall is adequate for maize. Supplement only during extended dry spells, particularly around tasselling \u2014 the most drought-sensitive stage.",
+      "high": "Rainfall is high. Ensure good field drainage as maize is sensitive to waterlogging. Standing water for more than 48 hours can cause significant yield loss."
+    },
+    "irrigation_min": 50,
+    "irrigation_max": 150,
+    "fertiliser": {
+      "N_req": 80,
+      "P_req": 60,
+      "K_req": 60,
+      "advice": "Apply phosphorus and potassium as basal dressing at planting. Split nitrogen: 30% at planting, 40% at knee-high (V6), 30% at tasselling (V12). Avoid over-application of nitrogen \u2014 it promotes vegetative growth at the expense of grain.",
+      "pH_min": 5.5,
+      "pH_max": 7.5,
+      "pH_advice": "Maize grows best at pH 5.5\u20137.5. Apply lime if below 5.5. Slightly acidic soils (6.0\u20136.5) give best nutrient availability."
+    },
+    "pests": {
+      "common": [
+        "Fall armyworm",
+        "Stem borer",
+        "Aphids",
+        "Northern leaf blight",
+        "Grey leaf spot"
+      ],
+      "high_risk_temp": 26,
+      "high_risk_humidity": 70,
+      "low_risk": "Conditions are not particularly favourable for major maize pests. Routine scouting at weekly intervals is sufficient.",
+      "moderate_risk": "Monitor closely for fall armyworm \u2014 check the whorl of young plants for feeding damage. Apply recommended insecticide if more than 20% of plants show damage.",
+      "high_risk": "High fall armyworm and stem borer risk under current warm, humid conditions. Scout twice weekly. Apply biological controls (Bt-based) or recommended synthetic insecticide at first sign of infestation."
+    },
+    "planting": {
+      "temp_min": 18,
+      "temp_opt_min": 20,
+      "temp_opt_max": 27,
+      "rain_min": 40,
+      "advice": "Plant at the start of the rainy season when soil temperature exceeds 18\u00b0C. Plant seeds 3\u20135cm deep, spacing 75cm between rows and 25cm within rows. Germination takes 7\u201310 days."
+    }
+  },
+  "chickpea": {
+    "emoji": "\ud83e\uded8",
+    "description": "A drought-tolerant legume suited to cool, dry conditions with low to moderate rainfall.",
+    "irrigation": {
+      "low": "Chickpea is drought-tolerant and performs well under low rainfall. Irrigate only at critical stages: flowering and pod fill if a dry spell occurs.",
+      "adequate": "Rainfall is adequate. Avoid over-irrigation \u2014 chickpea is highly susceptible to root rot in waterlogged soils.",
+      "high": "Excess rainfall significantly increases disease risk in chickpea. Ensure excellent drainage and consider raised beds. Monitor closely for Botrytis grey mould."
+    },
+    "irrigation_min": 30,
+    "irrigation_max": 80,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 70,
+      "K_req": 70,
+      "advice": "Chickpea fixes atmospheric nitrogen through root nodules \u2014 avoid heavy nitrogen application. Apply starter nitrogen (15\u201320 kg/ha) at planting only. Prioritise phosphorus for nodulation and root development. Inoculate seeds with Rhizobium if planting in new fields.",
+      "pH_min": 5.5,
+      "pH_max": 7.5,
+      "pH_advice": "Optimal pH is 5.5\u20137.5. Very acidic soils inhibit nodulation. Apply lime if pH is below 5.5."
+    },
+    "pests": {
+      "common": [
+        "Pod borer (Helicoverpa)",
+        "Aphids",
+        "Ascochyta blight",
+        "Fusarium wilt",
+        "Botrytis grey mould"
+      ],
+      "high_risk_temp": 22,
+      "high_risk_humidity": 50,
+      "low_risk": "Low disease and pest risk under current dry conditions \u2014 chickpea's preferred environment. Standard weekly scouting sufficient.",
+      "moderate_risk": "Monitor for pod borer. Check 10 plants per location; if more than 1\u20132 larvae per plant, apply recommended insecticide.",
+      "high_risk": "Risk of Ascochyta blight and Botrytis is elevated under these conditions. Apply fungicide preventatively and avoid overhead irrigation. Ensure good air circulation between plants."
+    },
+    "planting": {
+      "temp_min": 10,
+      "temp_opt_min": 15,
+      "temp_opt_max": 25,
+      "rain_min": 25,
+      "advice": "Plant in cool, dry season. Sow seeds 5\u20138cm deep with 30cm spacing between plants and 45cm between rows. Chickpea is sensitive to frost after germination \u2014 avoid planting too early in the season."
+    }
+  },
+  "kidneybeans": {
+    "emoji": "\ud83e\uded8",
+    "description": "A nutritious legume that grows best in warm temperatures with moderate, well-distributed rainfall.",
+    "irrigation": {
+      "low": "Supplemental irrigation is needed, especially at flowering and pod development. Kidney beans cannot tolerate extended drought during reproductive stages.",
+      "adequate": "Rainfall is adequate. Ensure consistent moisture during flowering \u2014 water stress at this stage causes significant flower and pod drop.",
+      "high": "High rainfall increases risk of root diseases. Ensure good drainage. Avoid overhead irrigation during flowering to prevent fungal infection."
+    },
+    "irrigation_min": 50,
+    "irrigation_max": 150,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 70,
+      "K_req": 70,
+      "advice": "As a legume, kidney beans fix nitrogen \u2014 apply only 20\u201325 kg/ha of starter nitrogen. Prioritise phosphorus for root development and potassium for pod quality. Inoculate seeds with Rhizobium for best nitrogen fixation.",
+      "pH_min": 5.5,
+      "pH_max": 7.0,
+      "pH_advice": "Optimal pH 5.5\u20137.0. Apply lime if pH is below 5.5 to support nodulation and nutrient availability."
+    },
+    "pests": {
+      "common": [
+        "Bean fly",
+        "Pod borer",
+        "Aphids",
+        "Angular leaf spot",
+        "Anthracnose"
+      ],
+      "high_risk_temp": 25,
+      "high_risk_humidity": 60,
+      "low_risk": "Low risk under current conditions. Inspect weekly for bean fly damage at the base of seedling stems.",
+      "moderate_risk": "Watch for aphid colonies on young growth and bean fly damage on seedlings. Apply insecticide if populations exceed action thresholds.",
+      "high_risk": "High risk of anthracnose and angular leaf spot under warm, humid conditions. Apply copper-based fungicide and avoid working in the field when leaves are wet."
+    },
+    "planting": {
+      "temp_min": 15,
+      "temp_opt_min": 18,
+      "temp_opt_max": 25,
+      "rain_min": 40,
+      "advice": "Plant when soil temperature is consistently above 15\u00b0C. Sow 4\u20135cm deep with 10cm between plants and 45\u201360cm between rows. Do not plant in soils that have had beans in the last 3 years \u2014 rotate to reduce disease carryover."
+    }
+  },
+  "pigeonpeas": {
+    "emoji": "\ud83e\uded8",
+    "description": "A hardy, drought-tolerant legume well-suited to semi-arid conditions and marginal soils.",
+    "irrigation": {
+      "low": "Pigeonpea is highly drought-tolerant. Supplemental irrigation at flowering significantly improves yield, but the crop can survive on rainfall alone in most cases.",
+      "adequate": "Adequate rainfall for good growth. Avoid waterlogging \u2014 pigeonpea roots are very sensitive to oxygen deficiency.",
+      "high": "High rainfall increases wilt disease risk. Ensure well-drained soils and do not plant in low-lying areas."
+    },
+    "irrigation_min": 60,
+    "irrigation_max": 150,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 70,
+      "K_req": 70,
+      "advice": "Minimal nitrogen needed \u2014 pigeonpea fixes atmospheric N. Apply 15\u201320 kg/ha starter N and 40\u201360 kg/ha phosphorus at planting. Inoculate seeds with Rhizobium for best results.",
+      "pH_min": 5.0,
+      "pH_max": 7.0,
+      "pH_advice": "Tolerates a wide pH range (5.0\u20137.0). Lime application beneficial below pH 5.0."
+    },
+    "pests": {
+      "common": [
+        "Helicoverpa pod borer",
+        "Maruca pod borer",
+        "Aphids",
+        "Fusarium wilt",
+        "Sterility mosaic disease"
+      ],
+      "high_risk_temp": 28,
+      "high_risk_humidity": 55,
+      "low_risk": "Low pest pressure. Scout weekly during pod development.",
+      "moderate_risk": "Monitor for Helicoverpa pod borer especially during flowering and pod fill.",
+      "high_risk": "High pod borer risk. Apply neem-based insecticide or recommended synthetic at egg/early larval stage."
+    },
+    "planting": {
+      "temp_min": 18,
+      "temp_opt_min": 22,
+      "temp_opt_max": 28,
+      "rain_min": 50,
+      "advice": "Plant at start of rainy season. Sow 3\u20134cm deep with 30cm within-row spacing and 75\u201390cm between rows. Can be intercropped with cereals."
+    }
+  },
+  "mothbeans": {
+    "emoji": "\ud83e\uded8",
+    "description": "An extremely drought-tolerant legume adapted to arid and semi-arid conditions.",
+    "irrigation": {
+      "low": "Moth bean is highly tolerant of drought \u2014 minimal irrigation required. Apply only at germination if soil is very dry.",
+      "adequate": "Adequate rainfall. Ensure drainage as the crop is sensitive to waterlogging.",
+      "high": "Excess moisture causes root rot and reduced yield. Prioritise drainage."
+    },
+    "irrigation_min": 30,
+    "irrigation_max": 80,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 50,
+      "K_req": 50,
+      "advice": "Minimal nitrogen required due to nitrogen fixation. Apply 15 kg/ha starter N and 30\u201340 kg/ha phosphorus. Potassium improves drought tolerance.",
+      "pH_min": 3.5,
+      "pH_max": 7.5,
+      "pH_advice": "Tolerates a wide pH range. Best performance at pH 6.0\u20137.5."
+    },
+    "pests": {
+      "common": [
+        "Pod borer",
+        "Whitefly",
+        "Leaf spot",
+        "Powdery mildew"
+      ],
+      "high_risk_temp": 32,
+      "high_risk_humidity": 55,
+      "low_risk": "Low risk \u2014 dry conditions suit this crop. Monitor for whitefly under hot conditions.",
+      "moderate_risk": "Watch for whitefly and pod borer during pod development.",
+      "high_risk": "Elevated disease risk. Apply fungicide if powdery mildew appears on leaves."
+    },
+    "planting": {
+      "temp_min": 24,
+      "temp_opt_min": 27,
+      "temp_opt_max": 35,
+      "rain_min": 20,
+      "advice": "Plant in warm season. Sow 2\u20133cm deep with 10cm within-row and 30\u201345cm between rows. Fast-maturing (60\u201390 days) \u2014 suitable as a catch crop."
+    }
+  },
+  "mungbean": {
+    "emoji": "\ud83e\uded8",
+    "description": "A warm-season legume that is quick-maturing and adaptable to a wide range of conditions.",
+    "irrigation": {
+      "low": "Water at flowering and pod fill if rainfall is insufficient. Mungbean cannot tolerate extended drought during reproduction.",
+      "adequate": "Good conditions. Maintain steady moisture during flowering.",
+      "high": "Reduce irrigation. Mungbean is susceptible to root rot in waterlogged soils."
+    },
+    "irrigation_min": 35,
+    "irrigation_max": 80,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 45,
+      "K_req": 45,
+      "advice": "Apply 15\u201320 kg/ha starter nitrogen and 40 kg/ha phosphorus. Seed inoculation with Rhizobium improves nitrogen fixation and early establishment.",
+      "pH_min": 6.0,
+      "pH_max": 7.5,
+      "pH_advice": "Optimal pH 6.0\u20137.5. Lime acidic soils below pH 6.0."
+    },
+    "pests": {
+      "common": [
+        "Mungbean yellow mosaic virus (whitefly-transmitted)",
+        "Pod borer",
+        "Thrips",
+        "Cercospora leaf spot"
+      ],
+      "high_risk_temp": 30,
+      "high_risk_humidity": 85,
+      "low_risk": "Low risk. Scout regularly for whitefly \u2014 vector of yellow mosaic virus.",
+      "moderate_risk": "Monitor whitefly populations closely. Yellow mosaic virus can devastate crops if not caught early.",
+      "high_risk": "High whitefly and disease risk. Apply systemic insecticide to control whitefly and reduce virus spread. Remove infected plants immediately."
+    },
+    "planting": {
+      "temp_min": 25,
+      "temp_opt_min": 28,
+      "temp_opt_max": 35,
+      "rain_min": 30,
+      "advice": "Quick-maturing crop (60\u201390 days). Plant 2\u20133cm deep with 10cm within-row and 30\u201345cm between rows. Can be planted after main season crops."
+    }
+  },
+  "blackgram": {
+    "emoji": "\ud83e\uded8",
+    "description": "A warm-season pulse crop widely grown in tropical and subtropical regions.",
+    "irrigation": {
+      "low": "Irrigate at flowering and pod development. Black gram is moderately drought tolerant but needs moisture during reproduction.",
+      "adequate": "Good moisture availability. Monitor drainage during heavy rains.",
+      "high": "High humidity significantly increases disease risk. Prioritise drainage and air circulation."
+    },
+    "irrigation_min": 60,
+    "irrigation_max": 150,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 70,
+      "K_req": 70,
+      "advice": "Apply 15\u201320 kg/ha starter N, 40\u201360 kg/ha P, and 20\u201330 kg/ha K at planting. Inoculate seeds with Rhizobium.",
+      "pH_min": 5.5,
+      "pH_max": 7.5,
+      "pH_advice": "Optimal pH 5.5\u20137.5. Lime if below 5.5."
+    },
+    "pests": {
+      "common": [
+        "Pod borer",
+        "Jassids",
+        "Thrips",
+        "Cercospora leaf spot",
+        "Yellow mosaic virus"
+      ],
+      "high_risk_temp": 30,
+      "high_risk_humidity": 72,
+      "low_risk": "Low risk. Standard monitoring sufficient.",
+      "moderate_risk": "Watch for jassids and thrips on young plants. Monitor for yellow mosaic symptoms.",
+      "high_risk": "High disease risk. Spray with recommended fungicide for Cercospora and control whitefly to reduce mosaic virus spread."
+    },
+    "planting": {
+      "temp_min": 25,
+      "temp_opt_min": 28,
+      "temp_opt_max": 35,
+      "rain_min": 50,
+      "advice": "Sow 3\u20134cm deep, 10cm within row, 30\u201345cm between rows at start of the warm humid season."
+    }
+  },
+  "lentil": {
+    "emoji": "\ud83e\uded8",
+    "description": "A cool-season legume grown for its edible seeds, well-suited to temperate climates.",
+    "irrigation": {
+      "low": "Lentil is relatively drought tolerant. Irrigate only at critical stages: flowering and seed fill.",
+      "adequate": "Good conditions. Avoid over-watering \u2014 lentil is susceptible to root diseases in wet soils.",
+      "high": "Excess moisture causes Ascochyta blight and root rot. Ensure drainage and consider ridge planting."
+    },
+    "irrigation_min": 35,
+    "irrigation_max": 80,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 70,
+      "K_req": 70,
+      "advice": "Lentil fixes nitrogen \u2014 apply only 15 kg/ha starter N. Emphasise phosphorus for nodulation. Inoculate seeds with Rhizobium.",
+      "pH_min": 5.5,
+      "pH_max": 7.5,
+      "pH_advice": "Best at pH 6.0\u20137.5. Lime soils below pH 5.5."
+    },
+    "pests": {
+      "common": [
+        "Aphids",
+        "Pod borer",
+        "Ascochyta blight",
+        "Fusarium wilt",
+        "Rust"
+      ],
+      "high_risk_temp": 22,
+      "high_risk_humidity": 70,
+      "low_risk": "Low risk in cool dry conditions. Scout weekly.",
+      "moderate_risk": "Monitor aphid colonies and check for early rust symptoms on leaves.",
+      "high_risk": "High Ascochyta blight risk. Apply recommended fungicide at first sign of lesions. Remove and destroy infected plant material."
+    },
+    "planting": {
+      "temp_min": 12,
+      "temp_opt_min": 15,
+      "temp_opt_max": 25,
+      "rain_min": 30,
+      "advice": "Cool-season crop. Sow in autumn or early spring when soil temperature is 5\u201315\u00b0C. Sow 4\u20135cm deep, 5cm between plants, 25\u201330cm between rows."
+    }
+  },
+  "pomegranate": {
+    "emoji": "\ud83c\udf4e",
+    "description": "A drought-tolerant fruit tree that produces best with warm days, cool nights, and low humidity at harvest.",
+    "irrigation": {
+      "low": "Pomegranate is drought-tolerant but needs irrigation for commercial production. Apply drip irrigation at 25\u201330mm per week during fruit development.",
+      "adequate": "Good moisture levels. Reduce irrigation 2\u20133 weeks before harvest to improve fruit colour and sugar content.",
+      "high": "High humidity and rainfall at harvest time significantly increases fruit cracking and fungal disease. Improve drainage around trees."
+    },
+    "irrigation_min": 100,
+    "irrigation_max": 200,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 20,
+      "K_req": 45,
+      "advice": "Apply 500g N, 250g P, and 500g K per tree per year. Split into three applications: pre-flowering, fruit set, and fruit development. Potassium is critical for fruit quality.",
+      "pH_min": 5.5,
+      "pH_max": 7.5,
+      "pH_advice": "Wide pH tolerance (5.5\u20137.5). Best fruit quality at pH 6.0\u20137.0."
+    },
+    "pests": {
+      "common": [
+        "Pomegranate butterfly",
+        "Aphids",
+        "Mealybugs",
+        "Bacterial blight",
+        "Alternaria fruit rot"
+      ],
+      "high_risk_temp": 25,
+      "high_risk_humidity": 88,
+      "low_risk": "Low pest pressure. Inspect trees monthly.",
+      "moderate_risk": "Check for mealybug colonies under bark and on fruit. Apply neem oil spray if detected.",
+      "high_risk": "High risk of Alternaria fruit rot and bacterial blight under humid conditions. Apply copper-based fungicide and ensure good canopy ventilation."
+    },
+    "planting": {
+      "temp_min": 18,
+      "temp_opt_min": 20,
+      "temp_opt_max": 30,
+      "rain_min": 80,
+      "advice": "Plant during the cool dry season. Space trees 4\u20135m apart. Prune to open vase shape for light penetration. Fruits mature 5\u20137 months after flowering."
+    }
+  },
+  "banana": {
+    "emoji": "\ud83c\udf4c",
+    "description": "A tropical fruit crop requiring high temperatures, high humidity, and abundant water.",
+    "irrigation": {
+      "low": "Banana requires high water \u2014 at least 100mm per month. Supplemental irrigation is essential. Drip or flood irrigation at 25\u201350mm per week during dry periods.",
+      "adequate": "Adequate moisture. Ensure drainage as banana roots are sensitive to waterlogging.",
+      "high": "Good conditions for banana growth. Maintain drainage to prevent root rot. Monitor for sigatoka disease under prolonged wet periods."
+    },
+    "irrigation_min": 100,
+    "irrigation_max": 200,
+    "fertiliser": {
+      "N_req": 100,
+      "P_req": 80,
+      "K_req": 60,
+      "advice": "Banana is a heavy feeder. Apply nitrogen in monthly splits throughout the growing cycle. High potassium demand \u2014 apply muriate of potash every 2 months. Phosphorus as basal dressing at planting.",
+      "pH_min": 5.5,
+      "pH_max": 7.0,
+      "pH_advice": "Optimal pH 5.5\u20137.0. Apply lime if below 5.5. Micronutrient deficiencies common above pH 7.0."
+    },
+    "pests": {
+      "common": [
+        "Banana weevil",
+        "Nematodes",
+        "Black sigatoka",
+        "Fusarium wilt (Panama disease)",
+        "Bunchy top virus"
+      ],
+      "high_risk_temp": 28,
+      "high_risk_humidity": 80,
+      "low_risk": "Low risk. Inspect plants monthly for weevil damage at the base of the pseudostem.",
+      "moderate_risk": "Monitor for early sigatoka leaf symptoms (yellow streaks). Remove and destroy affected leaves.",
+      "high_risk": "High black sigatoka risk under these warm, humid conditions. Apply fungicide spray programme. Check for bunchy top virus symptoms \u2014 new leaves small and erect. Remove infected plants immediately."
+    },
+    "planting": {
+      "temp_min": 25,
+      "temp_opt_min": 27,
+      "temp_opt_max": 35,
+      "rain_min": 80,
+      "advice": "Plant tissue culture suckers or corms at start of wet season. Space 2\u00d73m. Earthing up improves anchorage. De-sucker regularly to allow only one ratoon per mat."
+    }
+  },
+  "mango": {
+    "emoji": "\ud83e\udd6d",
+    "description": "A tropical fruit tree that requires a dry period to induce flowering and high temperatures for fruit development.",
+    "irrigation": {
+      "low": "Mango benefits from a dry period before flowering. Once fruit sets, irrigate regularly \u2014 20\u201330mm per week until 2 weeks before harvest when irrigation should stop.",
+      "adequate": "Good conditions. Withhold irrigation for 6\u20138 weeks before expected flowering period to promote flower induction.",
+      "high": "High rainfall during flowering reduces pollination and increases anthracnose risk. Ensure drainage around trees."
+    },
+    "irrigation_min": 90,
+    "irrigation_max": 200,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 20,
+      "K_req": 40,
+      "advice": "Apply 1kg N, 500g P, and 1kg K per tree annually for mature trees. Split N into two applications \u2014 after harvest and at fruit set. Avoid heavy N during flowering \u2014 promotes vegetative growth instead of fruiting.",
+      "pH_min": 5.5,
+      "pH_max": 7.5,
+      "pH_advice": "Wide pH tolerance. Best production at pH 5.5\u20137.0. Iron deficiency possible in alkaline soils."
+    },
+    "pests": {
+      "common": [
+        "Mango hopper",
+        "Mango fruit fly",
+        "Mealybugs",
+        "Anthracnose",
+        "Powdery mildew"
+      ],
+      "high_risk_temp": 28,
+      "high_risk_humidity": 55,
+      "low_risk": "Low pest risk. Inspect trees at flower emergence and fruit set.",
+      "moderate_risk": "Monitor for mango hopper at flowering \u2014 spray with imidacloprid if populations are high. Bag fruits to protect from fruit fly.",
+      "high_risk": "High anthracnose and powdery mildew risk. Spray copper-based fungicide at flower emergence and every 10\u201314 days until petal fall. Use fruit fly bait stations."
+    },
+    "planting": {
+      "temp_min": 24,
+      "temp_opt_min": 26,
+      "temp_opt_max": 35,
+      "rain_min": 70,
+      "advice": "Plant grafted trees at start of wet season. Space 8\u201310m apart. Pruning after harvest maintains tree shape and promotes regular bearing. Trees begin fruiting in 3\u20135 years."
+    }
+  },
+  "grapes": {
+    "emoji": "\ud83c\udf47",
+    "description": "A vine crop that produces best in warm, dry summers and cool winters with well-drained soils.",
+    "irrigation": {
+      "low": "Grapes require regular irrigation during the growing season. Apply deficit irrigation \u2014 60\u201370% of evapotranspiration demand \u2014 to improve fruit quality and sugar concentration.",
+      "adequate": "Adequate for growth. Reduce irrigation approaching harvest to concentrate sugars and improve colour.",
+      "high": "High rainfall encourages fungal diseases (downy mildew, botrytis). Prioritise drainage and canopy management for air circulation."
+    },
+    "irrigation_min": 65,
+    "irrigation_max": 120,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 130,
+      "K_req": 200,
+      "advice": "Grapes have high potassium demand for berry quality. Apply N conservatively \u2014 excess promotes vegetative growth over fruiting. Base fertiliser programme on annual soil and petiole analysis for best results.",
+      "pH_min": 5.5,
+      "pH_max": 7.0,
+      "pH_advice": "Optimal pH 6.0\u20136.5. Lime if below 5.5. Magnesium deficiency common in acidic soils \u2014 apply dolomite lime."
+    },
+    "pests": {
+      "common": [
+        "Grape berry moth",
+        "Mealybugs",
+        "Spider mites",
+        "Downy mildew",
+        "Powdery mildew",
+        "Botrytis bunch rot"
+      ],
+      "high_risk_temp": 15,
+      "high_risk_humidity": 85,
+      "low_risk": "Low disease risk in cool dry conditions. Scout weekly during growing season.",
+      "moderate_risk": "Monitor for powdery mildew on young leaves and shoots. Apply sulphur-based fungicide preventatively.",
+      "high_risk": "High downy mildew and botrytis risk under humid conditions. Implement a fungicide spray programme. Improve canopy aeration through leaf removal around berry clusters."
+    },
+    "planting": {
+      "temp_min": 8,
+      "temp_opt_min": 12,
+      "temp_opt_max": 20,
+      "rain_min": 50,
+      "advice": "Plant dormant cuttings or grafted vines in late winter or early spring. Space 2.5\u20133m between vines and 3\u20134m between rows. Train to trellis system. Prune in winter for productive canopy management."
+    }
+  },
+  "watermelon": {
+    "emoji": "\ud83c\udf49",
+    "description": "A warm-season fruit crop that thrives in hot, sunny conditions with moderate humidity.",
+    "irrigation": {
+      "low": "Watermelon needs consistent moisture. Irrigate at 25\u201330mm per week using drip irrigation. Critical stages: vine development, flowering, and early fruit set.",
+      "adequate": "Good conditions. Reduce irrigation as fruit approaches maturity to improve sweetness.",
+      "high": "High humidity increases powdery mildew and gummy stem blight risk. Avoid overhead irrigation. Improve air circulation."
+    },
+    "irrigation_min": 40,
+    "irrigation_max": 100,
+    "fertiliser": {
+      "N_req": 100,
+      "P_req": 20,
+      "K_req": 60,
+      "advice": "Apply high potassium for fruit quality. Use N carefully \u2014 excess promotes vine growth over fruit development. Apply half the N and all P and K at planting; side-dress remaining N at vine run.",
+      "pH_min": 5.5,
+      "pH_max": 7.5,
+      "pH_advice": "Optimal pH 6.0\u20137.0. Lime below pH 5.5. Calcium deficiency causes blossom-end rot \u2014 apply calcium spray if symptoms appear."
+    },
+    "pests": {
+      "common": [
+        "Aphids",
+        "Cucumber beetle",
+        "Whitefly",
+        "Powdery mildew",
+        "Gummy stem blight",
+        "Fusarium wilt"
+      ],
+      "high_risk_temp": 27,
+      "high_risk_humidity": 85,
+      "low_risk": "Low risk. Scout weekly for aphid colonies and cucumber beetle.",
+      "moderate_risk": "Monitor for aphid and whitefly. Control vectors to prevent mosaic virus spread.",
+      "high_risk": "High powdery mildew and gummy stem blight risk. Apply fungicide spray programme. Control insect vectors aggressively to prevent virus spread."
+    },
+    "planting": {
+      "temp_min": 24,
+      "temp_opt_min": 26,
+      "temp_opt_max": 32,
+      "rain_min": 30,
+      "advice": "Plant seeds or transplants after last frost when soil temperature exceeds 21\u00b0C. Space hills 1.5\u20132m apart, with 2\u20133 plants per hill. Rows 2.5\u20133m apart. Pollination by bees is critical \u2014 do not apply insecticides during flowering."
+    }
+  },
+  "muskmelon": {
+    "emoji": "\ud83c\udf48",
+    "description": "A warm-season fruit that requires high temperatures and low humidity for best fruit quality.",
+    "irrigation": {
+      "low": "Needs regular watering. Drip irrigate at 20\u201325mm per week. Consistent moisture from transplanting to fruit set, then reduce to concentrate sugars.",
+      "adequate": "Good conditions. Reduce watering 10\u201314 days before harvest.",
+      "high": "High humidity during fruit ripening causes powdery mildew and reduces sugar content. Ensure drainage."
+    },
+    "irrigation_min": 20,
+    "irrigation_max": 60,
+    "fertiliser": {
+      "N_req": 100,
+      "P_req": 20,
+      "K_req": 60,
+      "advice": "Similar to watermelon. High potassium for sugar and flavour quality. Side-dress nitrogen at vine run. Avoid excessive N which promotes foliage over fruit.",
+      "pH_min": 5.5,
+      "pH_max": 7.5,
+      "pH_advice": "Best at pH 6.0\u20137.0. Lime if below 5.5."
+    },
+    "pests": {
+      "common": [
+        "Aphids",
+        "Thrips",
+        "Cucumber beetle",
+        "Powdery mildew",
+        "Downy mildew"
+      ],
+      "high_risk_temp": 32,
+      "high_risk_humidity": 88,
+      "low_risk": "Low risk. Scout for insect pests weekly.",
+      "moderate_risk": "Monitor thrips and aphids \u2014 both spread mosaic viruses. Apply neem oil if populations exceed threshold.",
+      "high_risk": "High powdery mildew risk. Apply sulphur-based fungicide preventatively. Control aphids and thrips rigorously."
+    },
+    "planting": {
+      "temp_min": 28,
+      "temp_opt_min": 30,
+      "temp_opt_max": 38,
+      "rain_min": 15,
+      "advice": "Plant when temperatures are consistently warm and above 25\u00b0C. Space 60cm within rows, 1.5m between rows. Hand pollination improves fruit set. Harvest when stem begins to slip easily from fruit."
+    }
+  },
+  "apple": {
+    "emoji": "\ud83c\udf4e",
+    "description": "A temperate fruit tree requiring cold winters for dormancy and warm, dry summers for fruit development.",
+    "irrigation": {
+      "low": "Apple trees need regular water especially during fruit development. Drip irrigate at 30\u201340mm per week during the growing season.",
+      "adequate": "Adequate moisture. Monitor drainage \u2014 waterlogging causes root rot in apple trees.",
+      "high": "High rainfall promotes scab and fire blight. Fungicide spray programme essential. Ensure drainage and open canopy structure."
+    },
+    "irrigation_min": 100,
+    "irrigation_max": 200,
+    "fertiliser": {
+      "N_req": 10,
+      "P_req": 130,
+      "K_req": 200,
+      "advice": "Apply nitrogen conservatively to avoid excessive shoot growth at the expense of fruit set. Annual soil testing is recommended. High potassium demand for fruit colour and firmness.",
+      "pH_min": 5.5,
+      "pH_max": 7.0,
+      "pH_advice": "Optimal pH 5.5\u20137.0. Lime below 5.5. Calcium sprays during fruit development reduce bitter pit."
+    },
+    "pests": {
+      "common": [
+        "Codling moth",
+        "Apple scab",
+        "Fire blight",
+        "Powdery mildew",
+        "Woolly apple aphid"
+      ],
+      "high_risk_temp": 22,
+      "high_risk_humidity": 90,
+      "low_risk": "Low risk in cool dry conditions. Apply dormant oil spray before bud break.",
+      "moderate_risk": "Monitor for codling moth using pheromone traps. Apply insecticide at petal fall.",
+      "high_risk": "High scab and fire blight risk. Implement a protective fungicide spray programme from green tip stage. Prune out fire blight strikes 30cm below visible infection."
+    },
+    "planting": {
+      "temp_min": 21,
+      "temp_opt_min": 22,
+      "temp_opt_max": 24,
+      "rain_min": 80,
+      "advice": "Plant bare-root trees in winter while dormant. Space 3\u20135m depending on rootstock. Most varieties require cross-pollination \u2014 plant at least two compatible varieties. Thin fruit to one per cluster for best size."
+    }
+  },
+  "orange": {
+    "emoji": "\ud83c\udf4a",
+    "description": "A subtropical citrus fruit requiring warm temperatures year-round with a mild cool period for fruit colouring.",
+    "irrigation": {
+      "low": "Citrus needs consistent moisture. Irrigate at 25\u201335mm per week. Stress during flowering and fruit set causes significant drop.",
+      "adequate": "Good conditions. Avoid water stress from July to October during critical fruit development.",
+      "high": "Good for growth but monitor for Phytophthora root rot in poorly drained soils. Apply fungicide as preventive measure."
+    },
+    "irrigation_min": 100,
+    "irrigation_max": 200,
+    "fertiliser": {
+      "N_req": 10,
+      "P_req": 10,
+      "K_req": 10,
+      "advice": "Citrus has moderate nutrient requirements. Apply N in three splits (spring, summer, late summer). Micronutrient sprays (zinc, manganese, boron) are often necessary for citrus. Annual leaf analysis is recommended.",
+      "pH_min": 6.0,
+      "pH_max": 7.5,
+      "pH_advice": "Optimal pH 6.0\u20137.0. Lime below 6.0. Iron chlorosis common in alkaline soils \u2014 apply chelated iron if needed."
+    },
+    "pests": {
+      "common": [
+        "Citrus greening (HLB)",
+        "Citrus psyllid",
+        "Scale insects",
+        "Spider mites",
+        "Phytophthora gummosis"
+      ],
+      "high_risk_temp": 12,
+      "high_risk_humidity": 92,
+      "low_risk": "Monitor for scale insects on stems and leaves. Apply horticultural oil if detected.",
+      "moderate_risk": "Inspect for citrus psyllid \u2014 the vector of citrus greening. Apply systemic insecticide if detected.",
+      "high_risk": "High citrus greening risk if psyllid present. There is no cure \u2014 prevention through psyllid control is critical. Apply copper-based fungicide for Phytophthora management."
+    },
+    "planting": {
+      "temp_min": 10,
+      "temp_opt_min": 12,
+      "temp_opt_max": 15,
+      "rain_min": 80,
+      "advice": "Plant grafted trees in spring or early summer. Space 4\u20136m apart. Deep, well-drained soils are essential. Trees begin full production in 3\u20135 years. Mulch around trees to conserve moisture."
+    }
+  },
+  "papaya": {
+    "emoji": "\ud83e\udd6d",
+    "description": "A fast-growing tropical fruit plant requiring very warm temperatures and well-drained fertile soils.",
+    "irrigation": {
+      "low": "Papaya needs regular water. Irrigate at 25\u201335mm per week. Drought stress causes leaf drop and fruit abortion.",
+      "adequate": "Good moisture. Ensure excellent drainage \u2014 papaya is extremely sensitive to waterlogging, even briefly.",
+      "high": "Very high disease risk under prolonged wet conditions. Phytophthora stem rot can kill papaya plants rapidly. Raised bed planting is strongly recommended."
+    },
+    "irrigation_min": 100,
+    "irrigation_max": 200,
+    "fertiliser": {
+      "N_req": 50,
+      "P_req": 60,
+      "K_req": 50,
+      "advice": "Apply balanced fertiliser monthly. Young plants need more nitrogen for rapid vegetative establishment; as plants begin fruiting, increase potassium for fruit quality. Boron deficiency is common \u2014 apply borax at 2g/plant monthly.",
+      "pH_min": 6.5,
+      "pH_max": 7.5,
+      "pH_advice": "Optimal pH 6.5\u20137.5. Apply lime if below 6.5 \u2014 papaya is sensitive to acidic conditions."
+    },
+    "pests": {
+      "common": [
+        "Papaya mealybug",
+        "Papaya ringspot virus (aphid-transmitted)",
+        "Phytophthora stem rot",
+        "Anthracnose",
+        "Powdery mildew"
+      ],
+      "high_risk_temp": 36,
+      "high_risk_humidity": 93,
+      "low_risk": "Low risk in hot dry conditions. Inspect for mealybug colonies monthly.",
+      "moderate_risk": "Monitor aphid populations closely \u2014 they transmit ringspot virus. Apply neem oil or insecticide soap.",
+      "high_risk": "Very high Phytophthora and anthracnose risk. Apply copper-based fungicide. Control aphids rigorously to prevent ringspot virus. Remove and destroy any infected plants immediately."
+    },
+    "planting": {
+      "temp_min": 33,
+      "temp_opt_min": 35,
+      "temp_opt_max": 42,
+      "rain_min": 80,
+      "advice": "Plant seeds or seedlings on raised beds in full sun. Space 2.5\u20133m apart. Plants begin fruiting in 6\u201312 months. Replace plants every 3 years as productivity declines. Avoid sites where papaya has been grown in the last 3 years."
+    }
+  },
+  "coconut": {
+    "emoji": "\ud83e\udd65",
+    "description": "A tropical palm tree that produces best in coastal and humid tropical conditions.",
+    "irrigation": {
+      "low": "Coconut needs consistent moisture especially during dry season. Irrigate young palms at 50\u2013100 litres per palm per week during dry spells.",
+      "adequate": "Good conditions for coconut. Drainage around palms important to prevent stem rot.",
+      "high": "Good growth conditions. Monitor for basal stem rot (Ganoderma) in permanently wet soils."
+    },
+    "irrigation_min": 100,
+    "irrigation_max": 200,
+    "fertiliser": {
+      "N_req": 20,
+      "P_req": 20,
+      "K_req": 35,
+      "advice": "Apply fertiliser in circular basin 1\u20132m from trunk. High potassium demand for nut production. Chloride (from muriate of potash) specifically beneficial for coconut yield. Foliar spray of boron improves nut set.",
+      "pH_min": 5.0,
+      "pH_max": 7.0,
+      "pH_advice": "Wide pH tolerance (5.0\u20137.0). Best on near-neutral soils. Salt tolerance is high."
+    },
+    "pests": {
+      "common": [
+        "Rhinoceros beetle",
+        "Coconut mite",
+        "Limacodid caterpillar",
+        "Bud rot (Phytophthora)",
+        "Stem bleeding disease"
+      ],
+      "high_risk_temp": 28,
+      "high_risk_humidity": 93,
+      "low_risk": "Low risk. Inspect palms monthly for rhinoceros beetle damage (wedge-shaped cuts in spear leaves).",
+      "moderate_risk": "Monitor for coconut mite causing nut scarring. Apply sulphur spray if detected.",
+      "high_risk": "High bud rot risk. Apply copper-based fungicide into crown. Control rhinoceros beetle with Metarhizium (biological control) placed in dead logs near palms."
+    },
+    "planting": {
+      "temp_min": 25,
+      "temp_opt_min": 27,
+      "temp_opt_max": 32,
+      "rain_min": 80,
+      "advice": "Plant nuts or seedlings at start of rainy season. Space 7.5\u20139m in triangular layout for maximum yield. Dig planting holes 1m\u00d71m\u00d71m and half-fill with topsoil and organic matter. Palms begin producing in 6\u201310 years."
+    }
+  },
+  "cotton": {
+    "emoji": "\ud83c\udf3f",
+    "description": "A major fibre crop that requires a long, hot growing season with moderate moisture and dry conditions at harvest.",
+    "irrigation": {
+      "low": "Cotton needs consistent moisture from germination to boll opening. Irrigate at critical stages: germination, squaring, flowering, and boll development. Withhold water 4\u20136 weeks before harvest.",
+      "adequate": "Good conditions. Ensure drainage \u2014 cotton is sensitive to waterlogging.",
+      "high": "High humidity during boll opening causes significant quality loss and boll rot. Aim for dry conditions in the final 6 weeks before harvest."
+    },
+    "irrigation_min": 55,
+    "irrigation_max": 120,
+    "fertiliser": {
+      "N_req": 120,
+      "P_req": 50,
+      "K_req": 30,
+      "advice": "Apply 30% N at planting, 40% at first square, 30% at first flower. Excess N delays maturity and promotes rank growth. Phosphorus critical for early root development. Boron deficiency affects boll set \u2014 apply if soils are known to be deficient.",
+      "pH_min": 6.0,
+      "pH_max": 8.0,
+      "pH_advice": "Cotton tolerates a wide pH range (6.0\u20138.0). Optimal at pH 6.5\u20137.5. Iron deficiency possible in alkaline soils."
+    },
+    "pests": {
+      "common": [
+        "Bollworm",
+        "Boll weevil",
+        "Aphids",
+        "Whitefly",
+        "Alternaria leaf spot",
+        "Bacterial blight"
+      ],
+      "high_risk_temp": 27,
+      "high_risk_humidity": 80,
+      "low_risk": "Low pest pressure. Scout weekly for bollworm egg masses and aphid colonies.",
+      "moderate_risk": "Monitor bollworm closely from squaring onwards. Apply Bt-based insecticide at first bollworm instar.",
+      "high_risk": "High bollworm and blight risk. Implement integrated pest management programme. Apply fungicide for bacterial blight prevention. Monitor whitefly as vector of cotton leaf curl virus."
+    },
+    "planting": {
+      "temp_min": 23,
+      "temp_opt_min": 25,
+      "temp_opt_max": 32,
+      "rain_min": 45,
+      "advice": "Plant after last frost when soil temperature exceeds 18\u00b0C. Sow 3\u20135cm deep, 25cm between plants, 75\u201390cm between rows. Defoliation 4\u20136 weeks before harvest improves fibre quality."
+    }
+  },
+  "jute": {
+    "emoji": "\ud83c\udf3f",
+    "description": "A fibre crop that thrives in warm, humid tropical conditions with abundant rainfall.",
+    "irrigation": {
+      "low": "Jute requires adequate moisture throughout the growing period. Supplemental irrigation needed if rainfall is below 150mm.",
+      "adequate": "Excellent conditions for jute. Moderate flooding tolerance during vegetative stage.",
+      "high": "Good growth conditions. Waterlogging tolerance is moderate \u2014 avoid stagnant water for more than 48 hours."
+    },
+    "irrigation_min": 150,
+    "irrigation_max": 250,
+    "fertiliser": {
+      "N_req": 75,
+      "P_req": 55,
+      "K_req": 50,
+      "advice": "Apply nitrogen in two splits: at sowing and 30 days after. Phosphorus and potassium as basal dressing. Jute responds well to organic matter \u2014 incorporate green manure before planting if possible.",
+      "pH_min": 6.0,
+      "pH_max": 7.5,
+      "pH_advice": "Optimal pH 6.0\u20137.5. Lime if below 6.0."
+    },
+    "pests": {
+      "common": [
+        "Jute hairy caterpillar",
+        "Stem rot (Macrophomina)",
+        "Root knot nematode",
+        "Bark eating caterpillar"
+      ],
+      "high_risk_temp": 26,
+      "high_risk_humidity": 82,
+      "low_risk": "Low risk. Scout for hairy caterpillar during seedling stage.",
+      "moderate_risk": "Monitor for hairy caterpillar outbreaks \u2014 defoliation can be rapid. Apply recommended insecticide at first sign.",
+      "high_risk": "High stem rot risk under warm humid conditions. Ensure good drainage. Treat seed with Trichoderma for soil-borne disease management."
+    },
+    "planting": {
+      "temp_min": 23,
+      "temp_opt_min": 25,
+      "temp_opt_max": 28,
+      "rain_min": 120,
+      "advice": "Sow at onset of monsoon season. Broadcast or row sow. Thin to 5\u20137cm between plants when 10\u201315cm tall. Harvest when plants begin to flower (90\u2013120 days) for best fibre quality. Ret in water for fibre extraction."
+    }
+  },
+  "coffee": {
+    "emoji": "\u2615",
+    "description": "A tropical shade-loving crop that produces best with warm temperatures, moderate humidity, and a distinct dry season for flowering.",
+    "irrigation": {
+      "low": "Coffee requires a dry season for flower induction. After flowering, maintain steady moisture \u2014 irrigate at 25\u201330mm per week during fruit development.",
+      "adequate": "Good conditions for vegetative growth. A dry period of 2\u20133 months is needed annually to trigger flowering.",
+      "high": "High humidity increases coffee leaf rust and berry borer risk. Prioritise drainage and shade management to improve air circulation."
+    },
+    "irrigation_min": 150,
+    "irrigation_max": 250,
+    "fertiliser": {
+      "N_req": 100,
+      "P_req": 25,
+      "K_req": 40,
+      "advice": "Apply nitrogen in 3\u20134 splits throughout the year. High potassium demand during berry development for bean quality. Magnesium and boron are commonly deficient in coffee soils \u2014 supplement based on leaf analysis.",
+      "pH_min": 6.0,
+      "pH_max": 7.0,
+      "pH_advice": "Optimal pH 6.0\u20137.0. Lime if below 6.0. Aluminium toxicity possible below pH 5.5."
+    },
+    "pests": {
+      "common": [
+        "Coffee berry borer",
+        "Coffee leaf rust",
+        "Antestia bug",
+        "Root mealybug",
+        "Black twig borer"
+      ],
+      "high_risk_temp": 25,
+      "high_risk_humidity": 60,
+      "low_risk": "Low risk. Inspect berries monthly for berry borer entry holes.",
+      "moderate_risk": "Monitor closely for coffee leaf rust \u2014 yellow-orange powdery pustules on leaf undersides. Apply copper-based fungicide if detected.",
+      "high_risk": "High coffee leaf rust and berry borer pressure under current conditions. Implement copper fungicide spray programme every 3\u20134 weeks. Use berry borer traps (alcohol/water bait) throughout the plantation."
+    },
+    "planting": {
+      "temp_min": 23,
+      "temp_opt_min": 24,
+      "temp_opt_max": 28,
+      "rain_min": 120,
+      "advice": "Plant during the wet season. Space 2.5\u00d72.5m for high-density planting. Establish shade trees before or alongside coffee planting. Prune to single stem for first 2 years. First commercial harvest in 3\u20134 years. Mulch heavily around trees."
+    }
+  }
+}

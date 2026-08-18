@@ -1,0 +1,1 @@
+{"Random Forest": {"accuracy": 96.97, "cv": 96.33}, "Decision Tree": {"accuracy": 95.91, "cv": 94.61}, "SVM": {"accuracy": 95.61, "cv": 95.42}, "k-NN": {"accuracy": 94.55, "cv": 93.94}}
